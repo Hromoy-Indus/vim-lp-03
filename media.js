@@ -93,11 +93,28 @@ function setupHero(el){
  continuousFilm(video,cycle)
  const play=el.querySelector('.hero-play')
  // Let the browser prepare the first video frame underneath the cover.
- video.addEventListener('playing',()=>{
+ function revealFilm(){
    const poster=el.querySelector('.hero-poster')
    if(reducedMotion.matches || !poster.animate)return poster.remove()
    const fade=poster.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-in-out'})
    fade.onfinish=()=>poster.remove()
+ }
+ video.addEventListener('playing',()=>{
+   // Keep the poster opaque while the browser switches from a still to playback.
+   if(!video.requestVideoFrameCallback || !video.src.startsWith('blob:'))return revealFilm()
+   let pending=video.requestVideoFrameCallback(frame)
+   const timeout=setTimeout(()=>{
+     video.cancelVideoFrameCallback(pending)
+     revealFilm()
+   },250)
+   function frame(now,metadata){
+     if(metadata.mediaTime===0){
+       pending=video.requestVideoFrameCallback(frame)
+       return
+     }
+     clearTimeout(timeout)
+     revealFilm()
+   }
  },{once:true})
  // Bridge the native seek with the final still, without a second decoder.
  const bridge=new Image()
@@ -154,14 +171,11 @@ function setupHero(el){
        video.addEventListener('error',finish,{signal:events.signal})
      })
    }
-   requestAnimationFrame(first=>{
-     requestAnimationFrame(second=>{
-       const halfFrame=Math.min(10,(second-first)/2)
-       setTimeout(()=>{
-         if(document.hidden)play.hidden=false
-         else start()
-       },halfFrame)
-     })
+   requestAnimationFrame(()=>{
+     setTimeout(()=>{
+       if(document.hidden)play.hidden=false
+       else start()
+     },1000 / 60 / 2)
    })
  }
  play.onclick=startFilm
