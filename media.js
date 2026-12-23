@@ -136,7 +136,35 @@ function setupHero(el){
  function resume(){
    if(started && video.paused && !document.hidden)start()
  }
- play.onclick=start
+ // On the first MSE start, let the compositor present the still frame,
+ // then start the media clock between two display refreshes.
+ async function startFilm(){
+   if(!video.src.startsWith('blob:'))return start()
+   play.hidden=true
+   if(video.readyState<video.HAVE_FUTURE_DATA){
+     await new Promise(resolve=>{
+       const events=new AbortController()
+       const timeout=setTimeout(finish,2000)
+       function finish(){
+         clearTimeout(timeout)
+         events.abort()
+         resolve()
+       }
+       video.addEventListener('canplay',finish,{signal:events.signal})
+       video.addEventListener('error',finish,{signal:events.signal})
+     })
+   }
+   requestAnimationFrame(first=>{
+     requestAnimationFrame(second=>{
+       const halfFrame=Math.min(10,(second-first)/2)
+       setTimeout(()=>{
+         if(document.hidden)play.hidden=false
+         else start()
+       },halfFrame)
+     })
+   })
+ }
+ play.onclick=startFilm
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden)video.pause()
    else resume()
