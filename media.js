@@ -17,8 +17,80 @@ const nearDetail=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'600px 0px'})
 // The opening film has a one-time start, independent of the final film's controls.
+// Append the same fragmented MP4 to a continuous timeline. Keep native
+// playback for local files and browsers without compatible MediaSource support.
+function continuousFilm(video, cycle){
+ const mobile=matchMedia(video.querySelector('source').media).matches
+ const codec=mobile?'640020':'64002a'
+ const mime='video/mp4; codecs="avc1.'+codec+'"'
+ if(location.protocol==='file:' || !window.MediaSource?.isTypeSupported(mime)){
+   video.preload='auto'
+   return
+ }
+ const url=video.querySelectorAll('source')[mobile?0:1].src
+ const source=new MediaSource()
+ const objectURL=URL.createObjectURL(source)
+ const controller=new AbortController()
+ const {signal}=controller
+ function fallback(){
+   if(signal.aborted)return
+   controller.abort()
+   const resume=!video.paused
+   video.src=url
+   video.preload='auto'
+   URL.revokeObjectURL(objectURL)
+   if(resume)video.play().catch(()=>{})
+ }
+ video.addEventListener('error',fallback,{signal})
+ source.addEventListener('sourceopen',async()=>{
+   try{
+     const buffer=source.addSourceBuffer(mime)
+     const chunks=[]
+     let complete=false
+     let cursor=0
+     let end=0
+     function pump(){
+       if(signal.aborted || buffer.updating || source.readyState!=='open')return
+       try{
+         if(cursor<chunks.length){
+           buffer.appendBuffer(chunks[cursor++])
+         }else if(complete){
+           if(end>=cycle*2 && buffer.buffered.length && buffer.buffered.start(0)<end-cycle*2){
+             buffer.remove(0,end-cycle*2)
+           }else if(end-video.currentTime<5){
+             buffer.timestampOffset=end
+             end+=cycle
+             cursor=0
+             pump()
+           }
+         }
+       }catch{fallback()}
+     }
+     buffer.addEventListener('error',fallback,{signal})
+     buffer.addEventListener('updateend',pump,{signal})
+     video.addEventListener('timeupdate',pump,{signal})
+     const response=await fetch(url,{signal})
+     if(!response.ok)throw Error('Film unavailable')
+     const reader=response.body.getReader()
+     while(!signal.aborted){
+       const {done,value}=await reader.read()
+       if(done)break
+       chunks.push(value)
+       pump()
+     }
+     if(!chunks.length)throw Error('Empty film')
+     end=cycle
+     complete=true
+     pump()
+   }catch{fallback()}
+ },{once:true,signal})
+ video.src=objectURL
+}
+
 function setupHero(el){
  const video=el.querySelector('video')
+ const cycle=29
+ continuousFilm(video,cycle)
  const play=el.querySelector('.hero-play')
  // Let the browser prepare the first video frame underneath the cover.
  video.addEventListener('playing',()=>{
@@ -35,7 +107,7 @@ function setupHero(el){
  video.after(bridge)
  let covering=false
  video.addEventListener('timeupdate',()=>{
-   const left=video.duration-video.currentTime
+   const left=cycle-video.currentTime%cycle
    if(covering && left>1 && !video.seeking)uncover()
    if(left<5 && !bridge.src)bridge.src='media/motion/lp03-loop.png'
    if(left<.4 && !covering && bridge.naturalWidth){
