@@ -1,0 +1,84 @@
+/* The centre of the rings follows the record on the strap. */
+#overview.groove-active [data-slot=walk]::before,
+#design.groove-active .stage::before,
+#sound.groove-active .stage::before {
+  content:"";
+  position:absolute;
+  aspect-ratio:1;
+  pointer-events:none;
+  background: url("media/groove-paper.svg") center / contain no-repeat;
+}
+#overview.groove-active [data-slot=walk]::before {
+  width:133%;
+  opacity:.78;
+  left:44%;
+  top:52%;
+  translate:-50% -50%;
+  z-index:-1;
+}
+#design .stage {
+  position:relative;
+}
+#design.groove-active .stage::before {
+  width:110%;
+  top:0;
+  left:50%;
+  translate:-50% -4.55%;
+  background-image:url("media/groove-ink.svg");
+  z-index:-1;
+}
+#design:has(.tabs button:nth-child(2)[aria-pressed=true]) .stage::before {rotate:90deg}
+#design:has(.tabs button:nth-child(3)[aria-pressed=true]) .stage::before {rotate:180deg}
+#design:has(.tabs button:nth-child(4)[aria-pressed=true]) .stage::before {rotate:270deg}
+#sound .stage {overflow:visible}
+
+#sound.groove-active .stage::before {
+  width:136%;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  rotate:218deg;
+  opacity:.78;
+  z-index:-1;
+}
+#sound.groove-active .stage[data-scene=shared]::before {scale:1.09;rotate:242deg}
+#sound .sound-crop {position:absolute;inset:0;overflow:hidden}
+#spec h2 .vinyl-stack {
+  position:relative;
+  display:block;
+  width:min(85%,51svh);
+  margin:4vw auto 0 0;
+  aspect-ratio:624/450;
+  --spacing:1;
+}
+#spec.groove-active .vinyl-stack i {
+  position:absolute;
+  inset:0;
+  background:url("media/groove-single.svg") center / contain no-repeat;
+}
+/* 112 SVG units along the stack's tilted axis. */
+.vinyl-stack i:first-child {transform:translate(calc(3.73% * var(--spacing)),calc(24.35% * var(--spacing)))}
+.vinyl-stack i:last-child {transform:translate(calc(-3.73% * var(--spacing)),calc(-24.35% * var(--spacing)))}
+@media(prefers-reduced-motion:reduce){
+  #spec h2 .vinyl-stack {--spacing:1!important}
+}
+#spec dl div + div {border-top:1px solid #1414171c}
+@media(prefers-reduced-motion:no-preference){
+  #design.groove-active .stage::before {transition:rotate 1.2s cubic-bezier(.2,.7,.14,1)}
+  #sound.groove-active .stage::before {transition:scale .85s ease,rotate .85s ease}
+  @supports(animation-timeline:view()){
+    #overview.groove-active [data-slot=walk]::before {
+      animation:groove-turn linear both;
+      animation-timeline:view();
+      animation-range:entry 0% exit 100%;
+    }
+    @keyframes groove-turn {from{rotate:-26deg}to{rotate:36deg}}
+  }
+}
+@media(max-width:760px){
+  #sound.groove-active .stage::before {left:50%;top:54%;width:129%;rotate:124deg}
+  #sound.groove-active .stage[data-scene=shared]::before {rotate:142deg;scale:1.035}
+  #overview.groove-active [data-slot=walk]::before {width:120%}
+  #design.groove-active .stage::before {width:116%;translate:-50% -6.9%}
+  #spec h2 .vinyl-stack {width:64%;margin:9vw auto 0}
+}

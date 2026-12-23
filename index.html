@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f3f3"><title>VIM LP-03 — Винил в движении</title>
+<meta name="description" content="Концепт носимого винилового проигрывателя VIM LP-03. Собери три пластинки в дорогу и попробуй панель управления.">
+<link rel="icon" type="image/svg+xml" sizes="any" href="media/vim-vinyl.svg"><link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="groove.css?v=4">
+<script defer src="media.js?v=5"></script><script defer src="app.js?v=6"></script>
+</head>
+<body id="top">
+<header><a href="#top"><img src="media/VIM_Logo.svg" alt="VIM"></a>
+<nav id="nav"><a href="#overview">Обзор</a><a href="#design">Дизайн</a><a href="#tech">Технологии</a><a href="#demo">Управление</a><a href="#sound">Звук</a><a href="#spec">Характеристики</a></nav>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"></button></header>
+<main>
+<section class="hero" aria-labelledby="product-name">
+<div data-slot="hero">
+<video class="asset" disablepictureinpicture muted playsinline loop preload="auto" aria-label="VIM LP-03. Устройство, загрузка трёх пластинок и воспроизведение">
+<source media="(max-width: 760px) and (max-height: 600px)" src="media/motion/lp03-v03-mobile.mp4" type="video/mp4">
+<source src="media/motion/lp03-v03.mp4" type="video/mp4">
+</video>
+<img class="asset hero-poster" src="media/motion/lp03-v03.jpg" fetchpriority="high" alt="">
+<button type="button" class="hero-play" aria-label="Воспроизвести видео"></button>
+</div>
+<div class="copy">
+<h1 id="product-name">LP-<span>03</span></h1>
+<p>Носимый виниловый проигрыватель.<br>Любимые пластинки, где бы ты&nbsp;ни&nbsp;был.</p>
+</div>
+</section>
+<section class="split light" id="overview"><div><h2><span class="title-word">За</span> <span class="title-word">пределами</span> <span class="title-word">дома.</span></h2><p>Выбирай любимые пластинки, собирай свою музыкальную подборку и отправляйся в путь. LP-03 переносит привычный ритуал прослушивания винила в повседневную жизнь.</p><p>Концепт VIM соединяет проигрыватель и наплечную сумку. Внутри помещаются три полноразмерные пластинки.</p></div>
+<div data-slot="walk"><img class="asset" src="media/lp03-walk.png" width="800" height="1530" alt="Мужчина несёт LP-03 на ремне через плечо"></div></section>
+<section class="light features"><h2><span class="title-word">Знакомый</span> <span class="title-word">формат.</span><br><span class="title-word">Новые</span> <span class="title-word">возможности.</span></h2><div class="tour"><div class="tour-stage" aria-hidden="true"></div><dl></dl></div></section>
+<section id="design" class="split switch"><div><h2><span class="title-word">Корпус</span> <span class="title-word">LP-03.</span></h2><p>Размер 12-дюймовой пластинки задаёт геометрию LP-03. Прозрачное окно занимает почти всю лицевую панель. Вокруг него — матовый красный корпус с графитовой окантовкой.</p><div class="tabs"></div><p role="status"></p></div><div class="stage"></div></section>
+<section class="split light" id="size"><div><h2><span class="title-word">30</span> <span class="title-word">мм.</span></h2><h3>Три пластинки. Один тонкий корпус.</h3><p>Плоский LP-03 удобно носить близко к телу. Панель управления всегда под рукой.</p></div><div data-slot="edge"><div class="measure"><div>30 мм<div class="edge"></div>Корпус</div><div>3 × 12″<div class="stack"></div>Пластинки</div></div></div></section>
+<section class="split switch" id="load"><div><h2><span class="title-word">Собери</span> <span class="title-word">свой</span> <span class="title-word">маршрут.</span></h2><p>Выбери до трёх пластинок перед выходом. Переключайся между ними, не открывая крышку.</p><div class="tabs"></div><p role="status"></p><button class="pill" id="sequence">Показать загрузку</button></div><div class="stage"></div></section>
+<section class="split switch" id="tech"><div><h2><span class="title-word">Вращение</span> <span class="title-word">без</span> <span class="title-word">контакта.</span></h2><p>В концепции LP-03 нет иглы, тонарма и шпинделя. Магнитное удержание обычного винила и бесконтактный привод — художественное допущение проекта.</p><div class="tabs"></div><p role="status"></p></div><div class="stage"></div></section>
+<section id="demo">
+<div class="console-intro"><div><h2><span class="title-word">Управляй,</span><br><span class="title-word">не</span> <span class="title-word">останавливаясь.</span></h2><p>Выбери пластинку на дисплее и нажми Play. Попробуй менять треки, стороны и скорость прямо на ходу.</p></div>
+<div data-slot="panel"></div></div>
+<div data-ui class="panel"><button data-k="power" aria-label="Питание">⏻</button><button data-k="minus" aria-label="Тише">−</button><button data-k="plus" aria-label="Громче">+</button><div id="screen"></div><button data-k="prev" aria-label="Предыдущий трек">❙◀</button><button data-k="play" aria-label="Воспроизведение">▶</button><button data-k="next" aria-label="Следующий трек">▶❙</button></div>
+<div id="info" role="status"></div></section>
+<section id="sound" class="split switch light"><div><h2><span class="title-word">Для</span> <span class="title-word">себя</span> <span class="title-word">и</span> <span class="title-word">других.</span></h2><p>Выбирай, как слушать, в зависимости от того, где ты и кто рядом.</p><div class="tabs"></div><p role="status"></p></div><div class="stage" data-scene="personal"><div class="sound-crop">
+<img src="media/lp03-headphones.jpg" width="1814" height="1814" loading="lazy" alt="Мужчина слушает LP-03 через наушники, проигрыватель на ремне через плечо.">
+<img src="media/lp03-speakers.jpg" width="1814" height="1814" loading="lazy" aria-hidden="true" alt="Друзья слушают музыку через динамики LP-03 на журнальном столике.">
+</div></div></section>
+<section id="wear" class="split switch"><div><h2><span class="title-word">В</span> <span class="title-word">твоём</span> <span class="title-word">ритме.</span></h2><p>Отрегулируй ремень так, чтобы плоский корпус прилегал к бедру. Сверху остаётся панель управления. До кнопок легко дотянуться одной рукой.</p><div class="tabs"></div><p role="status"></p></div>
+<div class="wear-views"><div data-slot="clasp"></div>
+<div class="stage">
+<img data-view="front" src="media/lp03-front.jpg" width="2048" height="2048" loading="lazy" aria-hidden="true" alt="Вид спереди. Девушка носит красный LP-03 на ремне через плечо.">
+<img data-view="profile" src="media/lp03-profile.jpg" width="2048" height="2048" loading="lazy" aria-hidden="true" alt="Вид сбоку. LP-03 прилегает к бедру, видна перфорация динамика.">
+<img data-view="pov" src="media/lp03-pov.jpg" width="2048" height="2048" loading="lazy" aria-hidden="true" alt="Вид от первого лица. Большой палец на кнопке воспроизведения рядом с дисплеем LP-03.">
+</div></div></section>
+<section id="spec" class="light split"><h2><span class="title-word">LP-<span>03</span></span> <span class="title-word">в</span> <span class="title-word">деталях.</span><span class="vinyl-stack" aria-hidden="true"><i></i><i></i><i></i></span></h2><dl></dl></section>
+<section class="split end"><div><img src="media/VIM_Logo.svg" alt="VIM"><h2><span class="title-word">LP-<span>03</span></span></h2><p class="slogan">Винил в движении.</p><button class="pill" id="open-order" aria-haspopup="dialog">Оформить заказ</button></div><div data-slot="final"></div></section>
+</main>
+<footer><div><a href="#top"><img src="media/VIM_Logo.svg" alt="VIM"></a>Vinyl in Motion</div>
+<div><strong>Продукт</strong><a href="#overview">Обзор</a><a href="#design">Дизайн</a><a href="#size">Компактность</a><a href="#spec">Характеристики</a></div>
+<div><strong>Возможности</strong><a href="#load">Загрузка пластинок</a><a href="#tech">Технологии</a><a href="#demo">Управление</a><a href="#sound">Звук</a><a href="#wear">Эргономика</a></div>
+<div><strong>Информация</strong><button data-about="brand">О бренде</button><button data-about="project">О проекте</button><a href="#top">Наверх ↑</a></div>
+<div><span>© 2026 VIM</span><span>Куратор — Олег Пащенко</span><span>Автор — Николай Никифоров Б25ДЗ10</span></div></footer>
+<dialog id="about"><h2></h2><p></p><button class="pill">Закрыть</button></dialog>
+<dialog id="order" aria-labelledby="order-title">
+<button class="order-close" type="button" aria-label="Закрыть">×</button>
+<div class="order-model">LP-&nbsp;03</div>
+<h2 id="order-title">Оформить заказ</h2>
+<form method="dialog" autocomplete="off">
+<p id="order-hint">Укажите номер телефона, имя пользователя в Telegram или оба контакта.</p>
+<label>Телефон<input id="order-phone" type="tel" placeholder="+7 (999) 123-45-67" maxlength="30" aria-describedby="order-hint order-error" autofocus></label>
+<label>Telegram<input id="order-tg" type="text" placeholder="@username" maxlength="33" autocapitalize="none" spellcheck="false" aria-describedby="order-hint order-error"></label>
+<p id="order-error" role="alert"></p>
+<button class="pill" type="submit">Подтвердить</button>
+</form>
+<div id="order-done" hidden>
+<p>Наш консультант свяжется с вами в ближайшее время, чтобы уточнить детали заказа.</p>
+<button class="pill" type="button">Закрыть</button>
+</div>
+<small>Демо-режим. Контакты не отправляются.</small>
+</dialog>
+</body></html>
