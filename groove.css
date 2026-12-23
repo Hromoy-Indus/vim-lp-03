@@ -82,3 +82,42 @@
   #design.groove-active .stage::before {width:116%;translate:-50% -6.9%}
   #spec h2 .vinyl-stack {width:64%;margin:9vw auto 0}
 }
+
+/* Dotted paths from the LP-03 slide artwork, kept behind the controls. */
+#size, #tech, .end {isolation:isolate}
+#size::before, #tech::before, .end::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  aspect-ratio:16/9;
+  background:center / contain no-repeat;
+}
+#size::before {
+  width:63vw;
+  left:0;
+  bottom:0;
+  background-image:url("media/dots-12.svg");
+  filter:invert(1);
+  opacity:.26;
+}
+#tech::before {
+  width:83vw;
+  right:0;
+  top:-2vw;
+  background-image:url("media/dots-08.svg");
+  clip-path:inset(0 0 70% 0);
+  opacity:.36;
+}
+.end::before {
+  width:53vw;
+  left:0;
+  bottom:-1vw;
+  background-image:url("media/dots-05.svg");
+  opacity:.42;
+}
+@media(max-width:760px){
+  #size::before {width:135vw;left:-54vw;bottom:33vw}
+  #tech::before {width:135vw;top:-3vw}
+  .end::before {width:110vw;bottom:-2vw}
+}
