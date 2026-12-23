@@ -182,13 +182,26 @@ header:not(.scrolled):not(:has(nav.open)) nav a{text-shadow:0 1px 5px #0006}
 .hero-play::before{content:"";margin-left:7%;width:27%;aspect-ratio:.82;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .hero-play:hover{background:#17171bca}
 .hero-play[hidden]{display:none}
+@font-face {
+  font-family:'Bitcount Prop Single';
+  src:url('media/bitcount-400.ttf') format('truetype');
+  font-weight:400;
+  font-display:swap;
+}
+.copy h1,.model-name{
+  font-family:'Bitcount Prop Single',Arial,sans-serif;
+  font-weight:400;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+#design .model-name,#spec .model-name{font-size:1.12em;line-height:.86}
 .copy h1 span{margin-left:.055em}
 .copy{
   position:absolute;z-index:1;inset:auto var(--pad) var(--inset);
   display:flex;align-items:center;justify-content:space-between;gap:4vw;
   text-shadow:0 1px 8px #0003;pointer-events:none
 }
-.copy h1{font-size:clamp(54px,min(7.2vw,12svh),144px);font-weight:600;letter-spacing:-.05em;line-height:.78;white-space:nowrap}
+.copy h1{margin-left:0;font-size:clamp(54px,min(7.2vw,12svh),144px);line-height:.78}
 .hero p{color:inherit;text-align:right;font-size:clamp(13px,.95vw,18px);line-height:1.28;letter-spacing:-.01em;text-wrap:balance}
 .copy h1,.hero p{text-box:trim-both cap alphabetic}
 #demo .panel{margin-bottom:25px}
@@ -462,3 +475,6 @@ html:has(#order[open]){overflow:hidden}
  #order[open],#order-done:not([hidden]){animation:order-in .28s ease-out}
  @keyframes order-in{from{opacity:0;transform:translateY(9px)}}
 }
+
+#design .model-name b{font-family:Arial,sans-serif;margin-left:-.15em;font-size:.9em}
+.end h2{margin-left:0}
